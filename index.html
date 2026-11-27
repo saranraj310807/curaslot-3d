@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BOOKMYDOC – Doctor Appointment Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div><h1>BOOKMYDOC</h1><p>Pick a doctor on the stage, choose a time, book in a minute.</p></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabBook" aria-selected="true">Book</button>
+    <button class="tab" role="tab" id="tabMine" aria-selected="false">My appointments<span class="badge" id="cnt">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section id="stageWrap" aria-label="3D doctor stage">
+    <div id="stage" role="img" aria-label="Interactive 3D stage with doctors. Click a doctor to select."></div>
+    <div class="hud">
+      <button class="arrow" id="prev" aria-label="Previous doctor">‹</button>
+      <div style="flex:1;text-align:center"><b id="hudName">–</b><span id="hudSpec">Click or tap a doctor</span></div>
+      <button class="arrow" id="next" aria-label="Next doctor">›</button>
+    </div>
+  </section>
+
+  <div>
+    <div id="bookView">
+      <div class="card"><h2>1. Choose a doctor</h2><div class="docs" id="docList"></div></div>
+      <div class="card"><h2>2. Pick a day and time</h2>
+        <div class="chips" id="dates" aria-label="Dates"></div>
+        <div class="chips" id="slots" style="margin-top:12px" aria-label="Time slots"></div>
+        <p class="legend" id="slotHint">Select a doctor to see open slots.</p>
+      </div>
+      <div class="card"><h2>3. Patient details</h2>
+        <form id="form" novalidate>
+          <label>Full name<input id="pName" autocomplete="name" required><span class="err" id="eName"></span></label>
+          <label>Age<input id="pAge" type="number" min="0" max="120" inputmode="numeric"><span class="err" id="eAge"></span></label>
+          <label>Phone<input id="pPhone" type="tel" inputmode="tel" placeholder="10-digit mobile number"><span class="err" id="ePhone"></span></label>
+          <label>Gender<select id="pGender"><option>Female</option><option>Male</option><option>Other</option></select></label>
+          <label class="full">Reason for visit<textarea id="pReason" rows="2" placeholder="e.g. chest discomfort, follow-up, skin rash"></textarea></label>
+        </form>
+        <div class="sum" id="sum">Choose a doctor, day and time to see your summary.</div>
+        <button class="btn" id="book" disabled>Book appointment</button>
+      </div>
+    </div>
+
+    <div id="mineView" hidden>
+      <div class="card"><h2>My appointments</h2><div id="list"></div></div>
+    </div>
+  </div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
